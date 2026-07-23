@@ -494,6 +494,42 @@ class TestPluginMemoryDiscovery:
         from plugins.memory import load_memory_provider
         assert load_memory_provider("nonexistent_provider") is None
 
+    def test_discover_finds_secondbrain_provider(self):
+        from plugins.memory import discover_memory_providers, load_memory_provider
+
+        providers = discover_memory_providers()
+        names = [name for name, _, _ in providers]
+
+        assert "secondbrain" in names
+        provider = load_memory_provider("secondbrain")
+        assert provider is not None
+        assert provider.name == "secondbrain"
+
+    def test_secondbrain_round_trips_through_memory_manager(self, tmp_path):
+        from agent.memory_manager import MemoryManager
+        from plugins.memory.secondbrain import SecondBrainMemoryProvider
+
+        provider = SecondBrainMemoryProvider()
+        provider.initialize("sess-1", hermes_home=str(tmp_path), platform="cli")
+        mgr = MemoryManager()
+        mgr.add_provider(provider)
+
+        mgr.sync_all(
+            "Hermes second brain remembers wiki and core layers.",
+            "Acknowledged.",
+            session_id="sess-1",
+        )
+
+        assert mgr.flush_pending(timeout=2.0)
+        history = provider._store.read_jsonl("l2/history.jsonl")
+        assert len(history) == 1
+        assert history[0]["session_id"] == "sess-1"
+
+        context = mgr.prefetch_all("How should wiki core memory work?", session_id="sess-1")
+
+        assert "## Second Brain Context" in context
+        assert "wiki" in context.lower()
+
 
 class TestUserInstalledProviderDiscovery:
     """Memory providers installed to $HERMES_HOME/plugins/ should be found.

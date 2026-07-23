@@ -230,6 +230,12 @@ def cmd_setup_provider(provider_name: str) -> None:
     # Fallback: generic schema-based setup (same as cmd_setup)
     config["memory"]["provider"] = name
     save_config(config)
+    if hasattr(provider, "save_config"):
+        hermes_home = str(get_hermes_home())
+        try:
+            provider.save_config({}, hermes_home)
+        except Exception as e:
+            print(f"  Failed to write provider config: {e}")
     print(f"\n  Memory provider: {name}")
     print("  Activation saved to config.yaml\n")
 

@@ -50,4 +50,31 @@ def build_memory_parser(subparsers, *, cmd_memory: Callable) -> None:
         default="all",
         help="Which store to reset: 'all' (default), 'memory', or 'user'",
     )
+    brain_parser = memory_sub.add_parser(
+        "brain",
+        help="Manage local second-brain memory layers",
+    )
+    brain_sub = brain_parser.add_subparsers(dest="brain_command")
+    brain_sub.add_parser("init", help="Create l1/l2/l3 second-brain directories")
+    brain_sub.add_parser("status", help="Show second-brain status")
+    brain_sub.add_parser("rebuild", help="Rebuild the L2 search index")
+    brain_search = brain_sub.add_parser("search", help="Search L2/L3 memory")
+    brain_search.add_argument("query", help="Search query")
+    brain_sub.add_parser("dream", help="Run duplicate checks and core proposal generation")
+    brain_sub.add_parser("cache", help="Show second-brain recall cache status")
+    brain_sub.add_parser("trace", help="Show recent second-brain API trace events")
+    brain_sub.add_parser("costs", help="Show second-brain model usage and cost summary")
+    brain_sub.add_parser("skills", help="Show second-brain skill usage summary")
+    brain_cron = brain_sub.add_parser(
+        "cron", help="Install second-brain maintenance cron jobs"
+    )
+    brain_cron_sub = brain_cron.add_subparsers(dest="cron_action")
+    brain_cron_sub.add_parser(
+        "install", help="Install dream, rebuild, and cost report cron jobs"
+    )
+    brain_sub.add_parser("proposals", help="List pending core memory proposals")
+    brain_approve = brain_sub.add_parser("approve", help="Approve a core memory proposal")
+    brain_approve.add_argument("proposal", help="Proposal id or markdown filename")
+    brain_reject = brain_sub.add_parser("reject", help="Reject a core memory proposal")
+    brain_reject.add_argument("proposal", help="Proposal id or markdown filename")
     memory_parser.set_defaults(func=cmd_memory)

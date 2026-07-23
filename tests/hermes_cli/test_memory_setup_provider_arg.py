@@ -49,6 +49,22 @@ class TestMemorySetupProviderRouting:
         assert "not found" in out
         assert "hermes memory setup" in out
 
+    def test_setup_secondbrain_provider_is_discoverable(
+        self, tmp_path, monkeypatch, capsys
+    ):
+        saved = {}
+        monkeypatch.setattr("hermes_cli.config.load_config", lambda: {"memory": {}})
+        monkeypatch.setattr("hermes_cli.config.save_config", lambda cfg: saved.update(cfg))
+        monkeypatch.setattr(memory_setup, "_install_dependencies", lambda provider: None)
+        monkeypatch.setattr(memory_setup, "get_hermes_home", lambda: tmp_path)
+
+        memory_setup.cmd_setup_provider("secondbrain")
+
+        out = capsys.readouterr().out
+        assert "secondbrain" in out.lower()
+        assert saved["memory"]["provider"] == "secondbrain"
+        assert "secondbrain-observer" in saved["plugins"]["enabled"]
+
 
 class TestInstallDependenciesRunner:
     """`_install_dependencies` must route through the canonical

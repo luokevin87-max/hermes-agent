@@ -1,0 +1,7 @@
+name: secondbrain-observer
+version: "0.1.0"
+description: Companion observer for secondbrain traces, costs, and skill analytics
+provides_hooks:
+  - post_api_request
+  - api_request_error
+  - post_llm_call

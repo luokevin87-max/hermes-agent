@@ -167,6 +167,7 @@ TIPS = [
     "Memory entries are automatically scanned for prompt injection and exfiltration patterns.",
     "The agent has two memory stores: personal notes (~2200 chars) and user profile (~1375 chars).",
     "Corrections you give the agent (\"no, do it this way\") are often auto-saved to memory.",
+    "Second Brain keeps L1 as a directory, L2 as automatic searchable memory, and L3 as raw/wiki/outputs/core knowledge.",
 
     # --- Skills ---
     "Over 80 bundled skills covering github, creative, mlops, productivity, research, and more.",

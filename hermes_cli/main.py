@@ -13766,6 +13766,10 @@ def cmd_memory(args):
         save_config(config)
         print("\n  ✓ Memory provider: built-in only")
         print("  Saved to config.yaml\n")
+    elif sub == "brain":
+        from plugins.memory.secondbrain.cli import cmd_brain
+
+        cmd_brain(args)
     elif sub == "reset":
         from hermes_constants import get_hermes_home, display_hermes_home
 
